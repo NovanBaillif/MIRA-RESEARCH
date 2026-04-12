@@ -1,0 +1,27 @@
+{
+  "test": "C_tri fraud detection",
+  "N": 200,
+  "retracted": 100,
+  "valid": 100,
+  "C_tri": {
+    "retracted_mean": 0.5883,
+    "valid_mean": 0.6332,
+    "p": 0.008
+  },
+  "C_lex": {
+    "retracted_mean": 0.2889,
+    "valid_mean": 0.4166,
+    "p": 2e-06
+  },
+  "C_temp": {
+    "retracted_mean": 0.0628,
+    "valid_mean": 0.1831,
+    "p": "<0.000001"
+  },
+  "C_arg": {
+    "retracted_mean": 0.3301,
+    "valid_mean": 0.2872,
+    "p": 0.114,
+    "note": "fraudulent articles argue MORE"
+  }
+}

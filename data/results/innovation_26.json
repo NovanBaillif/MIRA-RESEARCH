@@ -1,0 +1,16 @@
+{
+  "test": "delta discrimination realized vs latent innovations",
+  "N": 26,
+  "realized": 18,
+  "latent": 8,
+  "delta": {
+    "realized_mean": 0.4279,
+    "latent_mean": 0.4992,
+    "p": 0.012
+  },
+  "sigma": {
+    "realized_mean": 6.0255,
+    "latent_mean": 5.6155,
+    "p": 0.065
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "test": "SABBAT irreversible erasure",
+  "N": 35,
+  "killed": 15,
+  "survived": 20,
+  "I_correlation": {
+    "r": 0.679,
+    "p": "<0.0001",
+    "CI_95": [
+      0.428,
+      0.929
+    ]
+  },
+  "I_killed_mean": 0.569,
+  "I_survived_mean": 1.032,
+  "discrimination_p": 0.073,
+  "matrix": {
+    "killed": {
+      "redundant": 10,
+      "partial": 4,
+      "unique": 1
+    },
+    "survived": {
+      "redundant": 18,
+      "partial": 2,
+      "unique": 0
+    }
+  }
+}

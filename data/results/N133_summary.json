@@ -1,0 +1,36 @@
+{
+  "test": "A = delta x sigma validation",
+  "N": 133,
+  "sources": {
+    "curated": 29,
+    "pubmed": 75,
+    "wikipedia": 29
+  },
+  "A_by_source": {
+    "curated": {
+      "mean": 1.488,
+      "std": 0.53,
+      "n": 29
+    },
+    "pubmed": {
+      "mean": 1.593,
+      "std": 0.207,
+      "n": 75
+    },
+    "wikipedia": {
+      "mean": 1.24,
+      "std": 0.236,
+      "n": 29
+    }
+  },
+  "discrimination": {
+    "t": 7.43,
+    "p": "<0.0001",
+    "comparison": "PubMed vs Wikipedia"
+  },
+  "clausius": {
+    "holds": 133,
+    "total": 133,
+    "violations": 0
+  }
+}

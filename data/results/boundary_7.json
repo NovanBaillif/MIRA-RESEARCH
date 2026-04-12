@@ -1,0 +1,56 @@
+{
+  "test": "Theorem boundary test",
+  "N": 7,
+  "results": [
+    {
+      "name": "repeat_exact",
+      "delta": 0.3137,
+      "sigma": 0.42,
+      "clausius": true,
+      "theorem_condition": false
+    },
+    {
+      "name": "paraphrase_loop",
+      "delta": 0.5193,
+      "sigma": 1.19,
+      "clausius": true,
+      "theorem_condition": true
+    },
+    {
+      "name": "copypaste",
+      "delta": 0.5202,
+      "sigma": 0.97,
+      "clausius": true,
+      "theorem_condition": true
+    },
+    {
+      "name": "enumeration",
+      "delta": 0.5033,
+      "sigma": 0.69,
+      "clausius": true,
+      "theorem_condition": true
+    },
+    {
+      "name": "filler_pure",
+      "delta": 0.4643,
+      "sigma": 0.94,
+      "clausius": true,
+      "theorem_condition": true
+    },
+    {
+      "name": "control_normal",
+      "delta": 0.5951,
+      "sigma": 2.83,
+      "clausius": true,
+      "theorem_condition": true
+    },
+    {
+      "name": "control_dense",
+      "delta": 0.6611,
+      "sigma": 4.75,
+      "clausius": true,
+      "theorem_condition": true
+    }
+  ],
+  "conclusion": "Theorem condition violated at delta=0.314 but Clausius bound still holds. Condition is sufficient, not necessary."
+}

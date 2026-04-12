@@ -1,0 +1,27 @@
+{
+  "test": "PANTHEON cycle A measurement v5 to v6",
+  "papers": [
+    {
+      "name": "MIRA_Cyclic",
+      "A_v5": 2.098,
+      "A_v6": 1.778,
+      "delta_A": -0.32,
+      "pct": -15.2
+    },
+    {
+      "name": "Lexical_Field",
+      "A_v5": 2.018,
+      "A_v6": 2.011,
+      "delta_A": -0.007,
+      "pct": -0.3
+    },
+    {
+      "name": "Metric_Triangulated",
+      "A_v5": 1.927,
+      "A_v6": 2.105,
+      "delta_A": 0.178,
+      "pct": 9.2
+    }
+  ],
+  "net_delta_A": -0.05
+}
