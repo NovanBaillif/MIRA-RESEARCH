@@ -61,7 +61,8 @@ mira-research/
 │       ├── cycles_3.json
 │       ├── innovation_26.json
 │       ├── pubmed_200.json
-│       └── sabbat_35.json
+│       ├── sabbat_35.json
+│       └── sabbat_35_items.csv
 │
 ├── LICENSE                          # All Rights Reserved
 └── README.md                        # This file
@@ -109,7 +110,7 @@ The physics conjecture. Proposes that quantum decoherence is dimensional project
 ### 6. The Semantic Clausius Bound: From Entropy to Erasure
 **`papers/06-semantic-clausius/`** — Working paper
 
-The bound. Proves that geom_mean(δ) ≥ e⁻¹ is **sufficient** for S ≥ −ln(C) (tokens with σ ≥ 1 bit). It is not necessary: in the boundary test, a repetitive text violates the condition and the bound still holds (`data/results/boundary_7.json`). SABBAT: the correlation involving mutual information I was r = 0.94 on 5 propositions (p = 0.019) and drops to r = 0.679 on 35 (95% CI 0.428–0.929). I does not significantly separate killed from surviving propositions (p = 0.073). The physical bridge to Landauer is **not established**.
+The bound. Proves that geom_mean(δ) ≥ e⁻¹ is **sufficient** for S ≥ −ln(C) (tokens with σ ≥ 1 bit). It is not necessary: in the boundary test, a repetitive text violates the condition and the bound still holds (`data/results/boundary_7.json`). SABBAT: the correlation between I and A was r = 0.94 on 5 propositions and r = 0.68 on 35, but it is **an artifact of construction**: both quantities contain the same term, and shuffled data give r ≈ 0.72 (paper 06, §7.3). S ∝ I is not supported (r = 0.15, p = 0.39). I does not significantly separate killed from surviving propositions (p = 0.073). The physical bridge to Landauer is **not established**.
 
 *The bound is a mathematical inequality. It is not evidence of a thermodynamic law of meaning.*
 
@@ -132,8 +133,8 @@ They are **orthogonal** (r = −0.15): A measures content novelty, C_tri measure
 | Clausius S ≥ −ln(C) | Sufficient condition proved; no violation observed | 140 | — |
 | C_tri fraud detection | Retracted vs valid | 200 | 0.008 |
 | δ innovation | Realized vs latent | 26 | 0.012 |
-| SABBAT, correlation with I (first run) | r = 0.94 | 5 | 0.019 |
-| SABBAT, correlation with I (extended run) | r = 0.679 | 35 | < 0.0001 |
+| SABBAT, I × A | r = 0.68, artifact of construction (shuffled data: r ≈ 0.72) | 35 | — |
+| SABBAT, S ∝ I | Not supported, r = 0.15 | 35 | 0.39 |
 | SABBAT, killed vs surviving propositions | Not significant | 35 | 0.073 |
 | PANTHÉON cycle, net change in A | −0.05 over 3 papers: no improvement shown | 3 | — |
 | SABBAT A change | +31.7% after erasure | 1 cycle | — |

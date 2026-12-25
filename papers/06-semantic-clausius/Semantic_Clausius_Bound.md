@@ -2,7 +2,7 @@
 
 ## De l'effacement fonctionnel à la contrainte thermodynamique
 
-### Document de travail — Novan Baillif — MIRA Research — Avril 2026, corrigé le 25 décembre 2026 (§8)
+### Document de travail — Novan Baillif — MIRA Research — Avril 2026, corrigé le 25 décembre 2026 (§7 et §8)
 
 ---
 
@@ -123,6 +123,8 @@ Distinguer (a), (b), et (c) nécessite le test expérimental du §5.3.
 
 ## 7. Résultat expérimental (§5.3 exécuté)
 
+**Avertissement (25 décembre 2026) :** les interprétations des §7 et §7.2 sont celles d'avril, sur 5 propositions. Le §7.3 les étend à 35 propositions et les corrige : la corrélation entre I et A vient de la construction des deux mesures.
+
 Le test du §5.3 a été exécuté sur le cycle réel v5→v6. Cinq propositions détruites pendant le cycle (définition de ω = δ/σ, deux analogies thermodynamiques, le concept d'innovation, la hiérarchie ω/Proxy 4) ont été mesurées par leur information mutuelle I avec le Seed survivant.
 
 Résultats : I moyen = +0.009 (partiellement redondant). Deux propositions (les analogies Prigogine/Tononi et "energy conservation") étaient UNIQUES (I < −0.5) — leur information est irréversiblement perdue pour le système. Une proposition ("innovation = conservation × destruction") était REDONDANTE (I = +0.52) — le Seed contient déjà cette information sous la forme "communicative fertility."
@@ -135,7 +137,40 @@ Interprétation : le cycle ne détruit pas au hasard. Il cible l'information fam
 
 SABBAT a été exécuté sur le cycle v5→v6. Résultats: 5 propositions KILLED, 324 bits Shannon effacés, coût Landauer minimal Q ≥ 9.30×10⁻¹⁹ J (à T=300K). A augmente de +31.7% après effacement (1.861 → 2.452) : le Seed survivant est plus novel que l'original parce que SABBAT a supprimé ce que le modèle connaissait (les métaphores thermodynamiques, I < 0) et conservé ce qu'il ne connaissait pas (les résultats empiriques, I > 0). Sur les 5 propositions: 2 UNIQUES (information irréversiblement perdue — les analogies Prigogine/Tononi et "energy conservation"), 3 REDONDANTES (information survit dans le Seed sous une autre forme — ω remplacé par A, "innovation" remplacé par "communicative fertility"). Clausius S ≥ −ln(C) tient avant et après l'effacement. Le théorème conditionnel (§8) est satisfait sur les deux états du système.
 
-Statut du pont : l'hypothèse (b) — régularité statistique — est la plus compatible avec les données. S est proportionnel à I (r = 0.94), ce qui signifie que la dissipation mesure quelque chose de réel (pas un artefact). Mais la connexion à Landauer (Q ≥ kT·ln2) n'est pas établie — l'effacement est fonctionnel (exclusion du Seed), pas physique (destruction irréversible de bits dans un registre matériel). Le pont reste une analogie fondée empiriquement au niveau de Landauer (Q ≥ kT·ln2), mais la borne de Clausius sémantique elle-même est un théorème conditionnel.
+### 7.3 Extension à 35 propositions et correction
+
+Le test a été étendu en avril 2026 à 35 propositions : 15 détruites (KILLED) et 20 conservées (SURVIVED). Les mesures par proposition sont dans `data/results/sabbat_35_items.csv`.
+
+| Mesure | N = 5 | N = 35 |
+|---|---|---|
+| Corrélation I × A | r = 0.94, p = 0.019 | r = 0.68, p < 0.0001, IC 95 % [0.45, 0.83] |
+| Corrélation I × S (entropie totale de la proposition) | r = −0.26, p = 0.68 | r = 0.15, p = 0.39 |
+| I moyen des détruites | +0.009 | +0.569 |
+| I moyen des conservées | non mesuré | +1.032 |
+| Écart détruites / conservées | non mesuré | p = 0.073, non significatif |
+
+L'intervalle est calculé par la transformation de Fisher ; le fichier d'avril donnait [0.43, 0.93] par une approximation symétrique.
+
+| Statut (seuil ±0.3) | Redondantes | Partielles | Uniques |
+|---|---|---|---|
+| Détruites (15) | 10 | 4 | 1 |
+| Conservées (20) | 18 | 2 | 0 |
+
+**La corrélation I × A est un artefact de construction.** Dans le protocole, I = σ_seul − σ_cond et A = δ × σ_seul : les deux grandeurs contiennent σ_seul. De plus, σ_cond a été moyenné sur le Seed et la proposition ensemble, pas sur la proposition seule. Il varie donc très peu (de 4.26 à 4.53 bits), et I se réduit presque à σ_seul (r = 0.997).
+
+Deux contrôles le confirment. En mélangeant au hasard les δ entre les propositions, on obtient en moyenne r = 0.72 (20 000 tirages, 95 % entre 0.60 et 0.82) : la valeur observée, 0.68, n'a rien de particulier. À σ_seul constant, la corrélation entre I et A disparaît (r partiel = −0.24, p = 0.17).
+
+**Ce que ce test permet de dire :**
+
+- La proportionnalité S ∝ I n'est pas établie : la corrélation directe entre I et S est faible et non significative.
+- Le tri entre propositions détruites et conservées n'est pas expliqué par I au seuil de 5 %. La tendance va vers des conservées plus redondantes que les détruites.
+- I, tel que calculé ici, n'est pas une information mutuelle au sens du §5.2.
+
+**Test à refaire :** calculer σ_cond sur les seuls tokens de la proposition, placés après le Seed, puis comparer à une grandeur qui ne contient pas σ_seul.
+
+### 7.4 Statut du pont
+
+L'hypothèse (b) — régularité statistique — reste compatible avec les données, mais le test du §5.3 ne l'appuie pas : le lien annoncé entre dissipation et information est un artefact (§7.3). La connexion à Landauer (Q ≥ kT·ln2) n'est pas établie — l'effacement est fonctionnel (exclusion du Seed), pas physique (destruction irréversible de bits dans un registre matériel). Le pont reste une analogie, sans appui empirique à ce stade ; la borne de Clausius sémantique elle-même est un théorème conditionnel.
 
 ## 8. Théorème (Borne de Clausius Sémantique)
 
