@@ -2,7 +2,7 @@
 
 ## De l'effacement fonctionnel à la contrainte thermodynamique
 
-### Document de travail — Novan Baillif — MIRA Research — Avril 2026
+### Document de travail — Novan Baillif — MIRA Research — Avril 2026, corrigé le 25 décembre 2026 (§8)
 
 ---
 
@@ -149,15 +149,15 @@ Lemme : ∀x > 0, x − ln(x) ≥ 1. Preuve : f(x) = x − ln(x), f'(x) = 1 − 
 
 Comme σᵢ ≥ 1 (filtrage), σᵢ − ln(σᵢ) ≥ 1 pour tout i. Donc Σ(σᵢ − ln σᵢ) ≥ N. La borne S ≥ −ln(C) tient dès que N + Σln(δᵢ) ≥ 0, c'est-à-dire (Πδᵢ)^(1/N) ≥ e⁻¹. ∎
 
-**Condition suffisante :** si mean(δ) ≥ e⁻¹ (par l'inégalité AM ≥ GM, plus forte que geom_mean ≥ e⁻¹), la borne tient. Empiriquement, mean(δ) ≈ 0.5 sur 35 mesures — la condition est satisfaite avec une marge de 36%.
+**Correction (25 décembre 2026) :** la moyenne arithmétique ne suffit pas. L'inégalité AM ≥ GM donne mean(δ) ≥ geom_mean(δ) : mean(δ) ≥ e⁻¹ n'entraîne donc pas geom_mean(δ) ≥ e⁻¹. Contre-exemple : si δ vaut 0.01 et 0.99 en alternance et si σ = 1, alors mean(δ) = 0.5, mais S = 1 par token et −ln(C) ≈ 2.31 par token ; la borne est violée. La valeur mean(δ) ≈ 0.5 observée sur 35 mesures ne prouve donc pas la condition du théorème. La borne elle-même a été vérifiée directement sur ces mesures (§4.1).
 
-**Interprétation :** la borne de Clausius sémantique n'est pas une analogie thermodynamique. C'est un théorème conditionnel dont la condition (δ moyen ≥ 37%) est satisfaite par tout modèle qui produit du texte non-répétitif. La borne est violable en théorie (un modèle qui répète le même token indéfiniment produirait δ → 0), mais tout LLM fonctionnel la satisfait. La connexion à Landauer (Q ≥ kT·ln2) reste non établie — le théorème opère au niveau information-théorique (Shannon), pas au niveau thermodynamique (Boltzmann). Mais la borne elle-même est prouvée, pas conjecturée.
+**Interprétation :** la borne de Clausius sémantique n'est pas une analogie thermodynamique. C'est un théorème conditionnel, dont la condition porte sur la moyenne géométrique des δ. La borne est violable en théorie (un modèle qui répète le même token indéfiniment produirait δ → 0) ; aucune violation n'a été observée sur les textes mesurés. La connexion à Landauer (Q ≥ kT·ln2) reste non établie — le théorème opère au niveau information-théorique (Shannon), pas au niveau thermodynamique (Boltzmann). Mais la borne elle-même est prouvée, pas conjecturée.
 
-**### 8.1 Boundary test (condition de violation)
+### 8.1 Boundary test (condition de violation)
 
 La condition suffisante du théorème (geom_mean(δ) ≥ e⁻¹) a été testée sous conditions limites. Un texte purement répétitif ("the cat sat on the mat" × 30) produit δ = 0.314 < 1/e = 0.368 — la condition du théorème est VIOLÉE. Cependant, la borne S ≥ −ln(C) tient quand même (S = 53.6, −ln(C) = 26.4, marge = 27.2 bits). Sur 140 mesures totales (133 segments + 7 boundary), zéro violation de la borne. La condition δ ≥ 1/e est suffisante mais pas nécessaire — la vraie frontière de violation est plus basse que ce que le théorème exige. Le théorème n'est pas une tautologie (la condition peut échouer) mais la borne elle-même semble être une propriété quasi-universelle du traitement de texte par les LLM.
 
-Statut mis à jour :** l'hypothèse (a) du §6 — conséquence du second principe via Landauer — n'est pas prouvée. Mais l'hypothèse (c) — tautologie déguisée — est réfutée : la borne n'est pas triviale, elle est conditionnelle à δ ≥ 1/e, et cette condition est falsifiable (un modèle répétitif la violerait).
+**Statut mis à jour :** l'hypothèse (a) du §6 — conséquence du second principe via Landauer — n'est pas prouvée. Mais l'hypothèse (c) — tautologie déguisée — est réfutée : la borne n'est pas triviale, elle est conditionnelle à δ ≥ 1/e, et cette condition est falsifiable (un modèle répétitif la violerait).
 
 Le programme LOGOS n'a pas besoin du pont pour fonctionner. Les proxies détectent des patterns réels (falsification PubMed, p = 0.008). La métrique A mesure la novelty relative (r = 0.954 cross-substrat). Le cycle PANTHÉON corrige (dissipation mesurée sur vrais cycles). Tout cela est opérationnel sans thermodynamique. La question du pont est théorique — elle concerne ce que LOGOS *est*, pas ce que LOGOS *fait*.
 

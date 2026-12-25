@@ -6,7 +6,7 @@ Corrections v6:
   ω = δ/σ RÉFUTÉ → A = δ×σ
   L2 norm → cosine displacement  
   σ filtré (tokens < 1 bit exclus)
-  Théorème prouvé: S ≥ −ln(C) ⟺ geom_mean(δ) ≥ e⁻¹
+  Théorème prouvé: S ≥ −ln(C) ⟸ geom_mean(δ) ≥ e⁻¹ (condition suffisante)
 
 Usage:
   python omega_formal.py                        # demo proxy4 (no GPU)
@@ -235,7 +235,7 @@ def verify_theorem(results):
     """
     Théorème (Borne de Clausius Sémantique):
     
-    S ≥ −ln(C) ⟺ geom_mean(δᵢ) ≥ e⁻¹ ≈ 0.368
+    S ≥ −ln(C) ⟸ geom_mean(δᵢ) ≥ e⁻¹ ≈ 0.368
     
     Preuve:
       S ≥ −ln(C) ⟺ Σ(σᵢ − ln σᵢ) + Σln(δᵢ) ≥ 0
@@ -247,7 +247,7 @@ def verify_theorem(results):
     valid = [r for r in results if r is not None]
     
     print(f"\n{'='*60}")
-    print(f"  THÉORÈME: S ≥ −ln(C) ⟺ geom_mean(δ) ≥ e⁻¹ = {threshold:.4f}")
+    print(f"  THÉORÈME: S ≥ −ln(C) ⟸ geom_mean(δ) ≥ e⁻¹ = {threshold:.4f}")
     print(f"{'='*60}")
     print(f"  {'Label':<25} {'geom_δ':>8} {'≥1/e':>5} {'Clausius':>8} {'Marge':>8}")
     print(f"  {'-'*55}")
