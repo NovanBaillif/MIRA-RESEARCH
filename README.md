@@ -104,7 +104,7 @@ The biological substrate. Proposes that mycelial networks maintain distributed c
 ### 5. QDCB: Quantum Decoherence as Dimensional Coherence Bridge
 **`papers/05-qdcb/`** — arXiv: quant-ph
 
-The physics conjecture. Proposes that quantum decoherence is dimensional projection, carried by φ_DM through black hole singularities. Six falsifiable predictions. Explicitly speculative.
+The physics conjecture. Proposes that quantum decoherence is dimensional projection, carried by φ_DM through black hole singularities. Six predictions, none confirmed; the one tested so far (black hole mergers near cosmic voids) is inconclusive. Explicitly speculative.
 
 *This paper is the most ambitious and the most vulnerable. Read it last.*
 
