@@ -16,11 +16,13 @@ MIRA Research — Saint-Paul, La Réunion
 
 **Test on existing human ratings (added 25 December 2026).** The metric was then tested on two public sets of human similarity ratings (new §3.5 and §3.6), then on a third set (§3.7). With rebuilt lists of 15 fields it shows no agreement with the raters on news articles (r = 0.02) and weak agreement on French sentences (r = 0.19). With lists taken from an existing dictionary (WordNet) it reaches r = 0.54 and 0.65, the same level as simple word overlap (0.54 and 0.65), not better. The claim that the metric follows human perception better than word-level measures is therefore not supported. On the third set (scientific abstracts), adding fields to word overlap brings no practical gain. For two texts, the formula for C is a form of a known measure, the Bhattacharyya coefficient (§2.3); it is not new.
 
+**Test of Section 4 (added 25 December 2026).** The document-correction claims were tested on other texts (new §4.5). The metric finds artificial breaks less well than word overlap, its score rises when meaningless words are inserted at weak points, and the advantage of threads over patches is not confirmed.
+
 *Companion to: Cyclic Corrective Architecture for Human-LLM Distributed Cognition v3 (Baillif, 2026)*
 
 # **ABSTRACT**
 
-This paper presents a metric for measuring thematic coherence within and between texts, based on the distribution of lexical fields. For each lexical field shared between two text segments, the metric decomposes alignment into a coherence component cos(θ) and a divergence component sin(θ), satisfying the conservation identity cos²(θ) + sin²(θ) = 1. The global coherence of a text pair is the weighted sum of local coherence values across all active lexical fields. In a pilot study (4 prompts, 3 LLM agents, 1 human observer), the metric correlated at r = 0.90 with human perception of thematic convergence (n = 4, p = 0.10, not significant) [corr.]. On two public sets of human similarity ratings, the metric with 15 rebuilt fields did much worse than simple word overlap (§3.5); with dictionary-based fields it equalled word overlap without exceeding it (§3.6). On a third set, adding fields to word overlap brought no practical gain (§3.7) [corr.]. When applied to an academic paper (30 sections), the metric identified structural gaps subsequently confirmed by an independent agent. Iterative correction guided by the metric improved the document from cos = 0.45 to cos = 0.61 with zero degradation, validated by blind external review. The metric is proposed as a lightweight, embedding-free proxy for thematic coherence, positioned as Proxy 4 within the Semantic Weight framework (A = δ×σ, Baillif 2026, v6 correction). All tools and data are © 2026 Novan Baillif, all rights reserved.
+This paper presents a metric for measuring thematic coherence within and between texts, based on the distribution of lexical fields. For each lexical field shared between two text segments, the metric decomposes alignment into a coherence component cos(θ) and a divergence component sin(θ), satisfying the conservation identity cos²(θ) + sin²(θ) = 1. The global coherence of a text pair is the weighted sum of local coherence values across all active lexical fields. In a pilot study (4 prompts, 3 LLM agents, 1 human observer), the metric correlated at r = 0.90 with human perception of thematic convergence (n = 4, p = 0.10, not significant) [corr.]. On two public sets of human similarity ratings, the metric with 15 rebuilt fields did much worse than simple word overlap (§3.5); with dictionary-based fields it equalled word overlap without exceeding it (§3.6). On a third set, adding fields to word overlap brought no practical gain (§3.7) [corr.]. When applied to an academic paper (30 sections), the metric identified structural gaps subsequently confirmed by an independent agent. Iterative correction guided by the metric improved the document from cos = 0.45 to cos = 0.61 with zero degradation in the last pass, and one LLM reviewer preferred the corrected version. Later tests on other texts show that the score also rises with meaningless insertions and do not confirm that threads outperform patches (§4.5) [corr.]. The metric is proposed as a lightweight, embedding-free proxy for thematic coherence, positioned as Proxy 4 within the Semantic Weight framework (A = δ×σ, Baillif 2026, v6 correction). All tools and data are © 2026 Novan Baillif, all rights reserved.
 
 *Keywords: lexical field coherence, thematic consistency, cos/sin decomposition, multi-agent triangulation, intra-document analysis, semantic weight proxy*
 
@@ -219,7 +221,7 @@ Having identified the structural gaps through coherence measurement, the next st
 
 Corrections were applied in two passes. Pass 1 (patches): 12 targeted insertions at specific rupture points. Result: cos 0.45 → 0.57, ruptures 23 → 18, but 3 new degradations introduced. The degradations were repaired by additional patches. Pass 2 (threads): 12 insertions weaving three conceptual threads (honnêteté, cognition, accumulation) across sections where they were absent. Result: cos 0.57 → 0.61, ruptures 18 → 16, zero degradations.
 
-Key finding: threading (weaving a concept continuously across sections) produces higher returns than patching (inserting bridges between adjacent sections). 12 patches eliminated 5 ruptures with 3 degradations. 12 threads eliminated 7 additional ruptures with 0 degradations.
+Key finding: threading (weaving a concept continuously across sections) produces higher returns than patching (inserting bridges between adjacent sections). 12 patches eliminated 5 ruptures with 3 degradations. 12 threads eliminated 2 further ruptures (18 → 16) with 0 degradations. [corr.] The earlier text gave 7, which is the total of both passes (23 → 16). On these counts, the patches removed more ruptures than the threads; the two passes were also applied one after the other, so they cannot be compared directly. The test of §4.5 does not confirm this finding.
 
 Degradation is defined operationally: a transition whose coherence score C decreases by more than 0.05 after a correction pass, compared to its pre-correction value. A correction that fixes one transition but degrades an adjacent one has a net cost that must be assessed before accepting it.
 
@@ -229,11 +231,42 @@ Threading addresses multiple transitions simultaneously because a concept presen
 
 The metric-guided corrections improved the coherence scores, but metric improvement alone could be circular (adding keywords improves the keyword-based metric). External validation by an independent agent is required to confirm that the structural corrections correspond to genuine quality improvement.
 
-The corrected document (v3) was submitted to an independent LLM agent (Gemini) with no knowledge of the correction method. The agent was given both v2 and v3 and asked to compare them. Key findings from the blind review: (1) the corrections were "conceptually significant"; (2) the theoretical framework was "better articulated"; (3) the limitations section was "more honest and deeper"; (4) the overall assessment was that v3 is "a superior version" to v2. The review confirms that the lexical field metric identified real structural gaps and that the corrections addressed them meaningfully.
+The corrected document (v3) was submitted to an independent LLM agent (Gemini) with no knowledge of the correction method. The agent was given both v2 and v3 and asked to compare them. Key findings from the blind review: (1) the corrections were "conceptually significant"; (2) the theoretical framework was "better articulated"; (3) the limitations section was "more honest and deeper"; (4) the overall assessment was that v3 is "a superior version" to v2. [corr.] This is one review, by one language model, of one document, comparing two versions. It is consistent with an improvement but does not establish that the metric identified the right gaps.
+
+## **4.5 Test on other texts [corr.]**
+
+*Added 25 December 2026.* The method was tested on public English texts. Rules were fixed before the calculation and each test was run once. Intervals are 95% bootstrap intervals over texts.
+
+**Finding a break.** In 480 texts of the Brown corpus, cut into parts of 200 words, a true transition was compared with a false one, in which the second part comes from another text of the same genre. The table gives how often the score is lower for the false transition (chance: 50%).
+
+| Score | False transition found |
+|---|---|
+| Word overlap (cosine) | 97% (96 to 97) |
+| C, each word as its own field | 97% (96 to 97) |
+| C, Empath (194 fields) | 90% (89 to 91) |
+| C, 45 broad WordNet fields | 80% (79 to 82) |
+| C, 15 rebuilt fields | 65% (64 to 67) |
+| C_tri, public tool | 59% (57 to 60) |
+
+Every version with fields does worse than word overlap. With the 15 rebuilt fields, the rule sin > 0.5 also flags 66% of the true transitions (65 to 68), against 85% of the false ones.
+
+**Human ratings of coherence.** On 1,249 machine summaries of 90 articles rated by experts (SummEval), the mean score between neighbouring sentences was compared with the coherence rating, within each article and at equal length. C_tri shows a real but very weak relation (0.09, 0.03 to 0.15). No relation is shown for the 15, 45 and Empath fields. Word overlap is negatively related (−0.18, −0.25 to −0.11).
+
+**Threads, patches and meaningless words.** In 12 State of the Union speeches (30 parts of 200 words, 15 rebuilt fields, starting C = 0.64, 14.8 ruptures out of 29), 12 meaningless passages were inserted: 4 keywords and 26 invented words each.
+
+| Insertions | Change in mean C | Change in ruptures | Degradations |
+|---|---|---|---|
+| Patches, at the weakest transitions | +0.049 (0.042 to 0.056) | −4.2 (−5.6 to −2.8) | 0.9 |
+| Threads, 3 fields spread over the text | +0.004 (−0.004 to 0.011) | +0.4 (−0.4 to 1.1) | 5.7 |
+| Random places and fields | −0.016 (−0.019 to −0.012) | +2.1 (1.5 to 2.8) | 8.6 |
+
+The score rises with text that means nothing, so a rise in C is not evidence that a document has improved. Threads do not do better than patches; here they do worse (difference in C: −0.044, −0.057 to −0.035).
+
+Limits. The original 30-section document and its 12 domain-specific fields were not tested; fields chosen for one text may work better on it. Joining two different texts makes a coarse break, whereas breaks inside one document are subtler. The summaries are only a few sentences long. The insertions carry no meaning, so the third test concerns the behaviour of the score, not the value of well-written threads for a reader. The lists and calculations were made with the help of an AI assistant (Claude).
 
 # **5. DISCUSSION**
 
-[INSERTION — summary] In summary, the preceding experiments suggest three results, the first two resting on four prompts only [corr.]: (1) lexical field distribution correlates with human perception of coherence better than word-level metrics, which the larger tests of §3.5 to §3.7 do not support [corr.]; (2) the cos/sin decomposition absorbs the observer gap that linear metrics require a human to fill; (3) threading produces higher correction returns than patching. The metric measures the skeleton of coherence — the distribution of conceptual threads — but it cannot measure the sincerity of the flesh. A well-structured confabulation would score high on C while being entirely false.
+[INSERTION — summary] In summary, the preceding experiments suggest three results, the first two resting on four prompts only [corr.]: (1) lexical field distribution correlates with human perception of coherence better than word-level metrics, which the larger tests of §3.5 to §3.7 do not support [corr.]; (2) the cos/sin decomposition absorbs the observer gap that linear metrics require a human to fill; (3) threading produces higher correction returns than patching, which the test of §4.5 does not confirm [corr.]. The metric measures the skeleton of coherence — the distribution of conceptual threads — but it cannot measure the sincerity of the flesh. A well-structured confabulation would score high on C while being entirely false.
 
 ## **5.1 What the metric measures**
 
@@ -243,15 +276,15 @@ The metric measures thematic continuity at the conceptual level. It does not mea
 
 ## **5.2 Threading vs. patching**
 
-Beyond measuring coherence, the metric produces actionable correction guidance. The distinction between threading and patching emerged from the intra-document experiment (Section 4.3) and constitutes the metric's most practically useful finding for document correction.
+Beyond measuring coherence, the metric produces actionable correction guidance. The distinction between threading and patching emerged from the intra-document experiment (Section 4.3) and was presented as the metric's most practically useful finding for document correction. The test of §4.5 does not confirm it [corr.].
 
-The most practically useful finding is the distinction between patches (local bridges between adjacent sections) and threads (concepts woven continuously across the document). Patches fix individual transitions but can degrade adjacent ones by introducing vocabulary that the neighboring sections do not share. Threads improve multiple transitions simultaneously and produce no degradations in our test. This suggests a general principle for document editing: when coherence gaps are widespread, adding continuous threads is more effective than adding local bridges.
+The distinction proposed is between patches (local bridges between adjacent sections) and threads (concepts woven continuously across the document). Patches fix individual transitions but can degrade adjacent ones by introducing vocabulary that the neighboring sections do not share. Threads improve multiple transitions simultaneously and produce no degradations in our test. [corr.] This was observed on one document. In the test of §4.5, threads did worse than patches on the metric's own score. Whether continuous threads help a reader remains a hypothesis about writing, which this metric cannot settle.
 
 ## **5.3 The circularity problem**
 
 The correction methodology described above raises a fundamental measurement concern. If the metric guides corrections and then measures their effect, the improvement may be an artifact of the metric measuring itself.
 
-A legitimate concern: the metric measures keyword presence; corrections add keywords; the metric improves. Is this circular? Partially. The metric improvement alone does not prove that the text is more coherent. However, the external validation (Section 4.4) provides independent evidence that the corrections improved the document on dimensions the metric does not directly measure (conceptual maturity, epistemic honesty, structural clarity). The metric identified where to correct; the validation confirmed that the corrections held. The metric is an instrument, not a verdict.
+A legitimate concern: the metric measures keyword presence; corrections add keywords; the metric improves. Is this circular? Largely: in §4.5, inserting meaningless words at weak points is enough to raise the score [corr.]. The metric improvement alone does not prove that the text is more coherent. The external review (Section 4.4) judged the corrected document better on dimensions the metric does not directly measure (conceptual maturity, epistemic honesty, structural clarity), but it is a single review by a language model [corr.]. The metric is an instrument, not a verdict.
 
 ## **5.4 Relationship to A = δ×σ**
 
@@ -273,7 +306,7 @@ Structural scope. The metric captures field-level coherence but does not model t
 
 Conservation caveat. The identity cos²(θ) + sin²(θ) = 1 holds by mathematical construction, not by empirical discovery. It is a property of the chosen decomposition, not of the data. The empirical question is whether the decomposition is useful, not whether the identity holds.
 
-Circularity. Corrections guided by the metric necessarily improve the metric. External validation is required to confirm that metric improvement corresponds to genuine quality improvement. In our test, one blind review confirmed the correspondence. This is insufficient for generalization.
+Circularity. Corrections guided by the metric necessarily improve the metric. External validation is required to confirm that metric improvement corresponds to genuine quality improvement. In our test, one blind review by a language model agreed with the correspondence. This is insufficient for generalization, and §4.5 shows that the score also rises with meaningless text [corr.].
 
 Transfer scope. The metric has been tested on one substrate (academic text). Its transferability to other domains is unverified.
 
@@ -295,7 +328,7 @@ Threshold grounding. The sin > 0.5 threshold for flagging ruptures is arbitrary.
 
 This paper presents a lightweight metric for thematic coherence based on lexical field distributions and a cos/sin decomposition. The metric was developed through an empirical conversation process: an initial intuition about convergence in curved space led to iterative testing of alternative metrics (word-level, structural, thematic), elimination of those that failed to correlate with human perception, and refinement of the surviving metric through application to a real document.
 
-The key findings, the first two resting on four prompts only [corr.], are: (1) lexical field distribution correlates better with human perception of thematic coherence than word-level or structural metrics, a finding not supported by the larger tests of §3.5 to §3.7 [corr.]; (2) the cos/sin decomposition absorbs the observer gap that linear metrics require a human to fill; (3) threading (weaving concepts continuously) produces higher correction returns than patching (bridging individual transitions); (4) the metric identifies structural gaps that independent blind review confirms as real.
+The key findings, the first two resting on four prompts only [corr.], are: (1) lexical field distribution correlates better with human perception of thematic coherence than word-level or structural metrics, a finding not supported by the larger tests of §3.5 to §3.7 [corr.]; (2) the cos/sin decomposition absorbs the observer gap that linear metrics require a human to fill; (3) threading (weaving concepts continuously) produces higher correction returns than patching (bridging individual transitions), not confirmed by the test of §4.5 [corr.]; (4) the metric identifies structural gaps, but less well than word overlap when breaks are known (§4.5) [corr.].
 
 The metric is preliminary. Four data points do not constitute validation. The keyword matching is crude. The field definitions are manual. But the principle — that thematic coherence lives at the level of conceptual fields, not individual words or dense embeddings — is not supported by the tests of §3.5 to §3.7: grouping words into fields brings no practical gain over the words themselves, and for two texts the formula is a form of a known measure, the Bhattacharyya coefficient (§2.3) [corr.]. The instrument is © 2026 Novan Baillif, all rights reserved; independent testing of the results is welcome. Whether the structural framework extends to multi-segment triangulation, and whether it transfers to substrates beyond academic text, remain open questions.
 
@@ -312,7 +345,11 @@ Cer, D., Diab, M., Agirre, E., Lopez-Gazpio, I. & Specia, L. (2017). SemEval-201
 
 Clark, A. & Chalmers, D. (1998). The Extended Mind. Analysis, 58(1), 7–19.
 
+Fabbri, A. R., Kryściński, W., McCann, B., Xiong, C., Socher, R. & Radev, D. (2021). SummEval: Re-evaluating Summarization Evaluation. Transactions of the Association for Computational Linguistics, 9, 391–409.
+
 Fast, E., Chen, B. & Bernstein, M. S. (2016). Empath: Understanding Topic Signals in Large-Scale Text. Proceedings of CHI 2016.
+
+Francis, W. N. & Kučera, H. (1979). Brown Corpus Manual. Brown University. Brown corpus and State of the Union texts: github.com/nltk/nltk_data.
 
 Halliday, M.A.K. & Hasan, R. (1976). Cohesion in English. Longman.
 
