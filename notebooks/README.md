@@ -65,7 +65,7 @@ Downloads 75 PubMed abstracts + 29 Wikipedia articles. Tests discrimination.
 → See `01_validate_A_delta_sigma` cell in the session transcript.
 
 ### 02 — Falsification PubMed (N=200)
-100 retracted vs 100 valid articles. Tests C_tri discrimination.
+100 retracted publications vs 100 clinical trials from 2023 (not matched by type or year). Tests whether C_tri differs; does not show fraud detection (paper 03).
 → See `02_falsification_pubmed` cell in the session transcript.
 
 ### 03 — Innovation δ (N=26)
@@ -73,7 +73,7 @@ Downloads 75 PubMed abstracts + 29 Wikipedia articles. Tests discrimination.
 → See `03_innovation_delta` cell in the session transcript.
 
 ### 04 — SABBAT test (N=35)
-35 propositions KILLED/SURVIVED. Tests S ∝ I.
+35 propositions KILLED/SURVIVED. Tests S ∝ I: not supported (paper 06, §7.3).
 → See `04_sabbat_test` cell in the session transcript.
 
 ### 05 — PANTHÉON cycles (N=3)

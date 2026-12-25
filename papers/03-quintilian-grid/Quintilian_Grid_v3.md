@@ -8,7 +8,7 @@ arXiv cs.CL — v3 April 2026, corrected 25 December 2026 — All Rights Reserve
 
 **Correction notice (25 December 2026).** Corrected passages are marked [corr.]. (1) The PubMed test compared retracted publications of any type and year with clinical trials from 2023 only. The difference in C_tri (p = 0.008) may therefore reflect article type or period rather than reliability; the test does not show that the metric detects fraud. (2) The confidence interval of r = 0.90 at n = 4 runs from −0.45 to 1.00, not from 0.0 to 1.0. (3) C_arg does not differ significantly between the two groups (p = 0.114), so no "signature of confabulation" can be drawn from it. (4) The score I is not validated against expert judgement, and ½sin(2θ) is not the only function with its boundary conditions. (5) The seven dimensions are distinct, but not shown to be orthogonal: some share keywords.
 
-Companion tool: proxy4_tool_v2.py (MIT License)
+Companion tool: proxy4_tool_v2.py (© 2026 Novan Baillif — All rights reserved)
 
 ## Abstract
 
