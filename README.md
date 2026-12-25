@@ -89,7 +89,7 @@ Proxy 4 — a keyword-based coherence metric that operates without embeddings or
 ### 3. The Quintilian Grid: Triangulated Coherence Across Seven Dimensions
 **`papers/03-quintilian-grid/`** — arXiv: cs.CL
 
-Extends Proxy 4 to 7 dimensions (QUOI, COMMENT, POURQUOI, COMBIEN, QUAND, QUI, OÙ). Validated on 200 PubMed articles: C_tri discriminates retracted from valid articles (p = 0.008). The communicative fertility score I = ½sin(2θ) is a geometric consequence, not a predictor.
+Extends Proxy 4 to 7 dimensions (QUOI, COMMENT, POURQUOI, COMBIEN, QUAND, QUI, OÙ). Tested on 200 PubMed abstracts: C_tri differs between retracted publications and 2023 clinical trials (p = 0.008), but the groups were not matched by article type or year, so this does **not** show fraud detection (paper 03, correction notice). The communicative fertility score I = ½sin(2θ) is a geometric consequence, not a predictor.
 
 *This paper is the empirical validation. The PubMed test proves the metric measures real structure.*
 
@@ -131,7 +131,7 @@ They are **orthogonal** (r = −0.15): A measures content novelty, C_tri measure
 | ω = δ/σ refuted | Classifies AI above research | 10 | — |
 | A = δ×σ cross-substrate | r = 0.954 | 10 | < 0.0001 |
 | Clausius S ≥ −ln(C) | Sufficient condition proved; no violation observed | 140 | — |
-| C_tri fraud detection | Retracted vs valid | 200 | 0.008 |
+| C_tri, retracted publications vs 2023 clinical trials | Groups differ, but not matched by type or year: fraud detection not shown | 200 | 0.008 |
 | δ innovation | Realized vs latent | 26 | 0.012 |
 | SABBAT, I × A | r = 0.68, artifact of construction (shuffled data: r ≈ 0.72) | 35 | — |
 | SABBAT, S ∝ I | Not supported, r = 0.15 | 35 | 0.39 |

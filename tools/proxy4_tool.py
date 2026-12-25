@@ -11,7 +11,8 @@ Usage:
   python proxy4_tool.py doc1.md doc2.md           # cohérence entre deux docs
   python proxy4_tool.py --dir papers/             # batch sur un dossier
 
-Validé sur N=200 articles PubMed (p = 0.008, rétractés vs valides).
+Testé sur N=200 résumés PubMed (p = 0.008), mais groupes non appariés (type, année) :
+ne démontre pas une détection de fraude. Voir papier 03, avis de correction.
 Novan Baillif — MIRA Research — Avril 2026
 """
 
