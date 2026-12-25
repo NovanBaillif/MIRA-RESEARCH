@@ -14,13 +14,13 @@ MIRA Research — Saint-Paul, La Réunion
 
 **Correction notice (25 December 2026).** The abstract gave r = 0.95 for the correlation with human perception; the body of the paper and its companion papers give r = 0.90, which is retained. With 4 prompts this value is not statistically significant (p = 0.10, 95% CI from −0.45 to 1.00). The ratings and scores behind it were not found in the project files, so it could not be recomputed. The closing note also overstated the PubMed test, whose groups were not matched, and the concept-pair test, whose difference is explained by word length (companion paper, *Quintilian Grid*, correction notice, points 1 and 6). Corrected passages are marked [corr.].
 
-**Test on existing human ratings (added 25 December 2026).** The metric was then tested on two public sets of human similarity ratings (new §3.5). On news articles it shows no agreement with the raters (r = 0.02); on French sentences the agreement is weak (r = 0.19). Simple word overlap does much better on both (r = 0.54 and 0.65). The claim that the metric follows human perception better than word-level measures is therefore not supported.
+**Test on existing human ratings (added 25 December 2026).** The metric was then tested on two public sets of human similarity ratings (new §3.5 and §3.6). With rebuilt lists of 15 fields it shows no agreement with the raters on news articles (r = 0.02) and weak agreement on French sentences (r = 0.19). With lists taken from an existing dictionary (WordNet) it reaches r = 0.54 and 0.65, the same level as simple word overlap (0.54 and 0.65), not better. The claim that the metric follows human perception better than word-level measures is therefore not supported.
 
 *Companion to: Cyclic Corrective Architecture for Human-LLM Distributed Cognition v3 (Baillif, 2026)*
 
 # **ABSTRACT**
 
-This paper presents a metric for measuring thematic coherence within and between texts, based on the distribution of lexical fields. For each lexical field shared between two text segments, the metric decomposes alignment into a coherence component cos(θ) and a divergence component sin(θ), satisfying the conservation identity cos²(θ) + sin²(θ) = 1. The global coherence of a text pair is the weighted sum of local coherence values across all active lexical fields. In a pilot study (4 prompts, 3 LLM agents, 1 human observer), the metric correlated at r = 0.90 with human perception of thematic convergence (n = 4, p = 0.10, not significant) [corr.]. This was not confirmed on two public sets of human similarity ratings, where simple word overlap agreed with the raters much better than the metric (§3.5) [corr.]. When applied to an academic paper (30 sections), the metric identified structural gaps subsequently confirmed by an independent agent. Iterative correction guided by the metric improved the document from cos = 0.45 to cos = 0.61 with zero degradation, validated by blind external review. The metric is proposed as a lightweight, embedding-free proxy for thematic coherence, positioned as Proxy 4 within the Semantic Weight framework (A = δ×σ, Baillif 2026, v6 correction). All tools and data are © 2026 Novan Baillif, all rights reserved.
+This paper presents a metric for measuring thematic coherence within and between texts, based on the distribution of lexical fields. For each lexical field shared between two text segments, the metric decomposes alignment into a coherence component cos(θ) and a divergence component sin(θ), satisfying the conservation identity cos²(θ) + sin²(θ) = 1. The global coherence of a text pair is the weighted sum of local coherence values across all active lexical fields. In a pilot study (4 prompts, 3 LLM agents, 1 human observer), the metric correlated at r = 0.90 with human perception of thematic convergence (n = 4, p = 0.10, not significant) [corr.]. On two public sets of human similarity ratings, the metric with 15 rebuilt fields did much worse than simple word overlap (§3.5); with dictionary-based fields it equalled word overlap without exceeding it (§3.6) [corr.]. When applied to an academic paper (30 sections), the metric identified structural gaps subsequently confirmed by an independent agent. Iterative correction guided by the metric improved the document from cos = 0.45 to cos = 0.61 with zero degradation, validated by blind external review. The metric is proposed as a lightweight, embedding-free proxy for thematic coherence, positioned as Proxy 4 within the Semantic Weight framework (A = δ×σ, Baillif 2026, v6 correction). All tools and data are © 2026 Novan Baillif, all rights reserved.
 
 *Keywords: lexical field coherence, thematic consistency, cos/sin decomposition, multi-agent triangulation, intra-document analysis, semantic weight proxy*
 
@@ -144,9 +144,27 @@ Checks made after the result: a different formula (cosine) applied to the same l
 
 Limits of this test. The 15 lists used in April were not found; they were rebuilt with the help of an AI assistant (Claude), which also ran the calculation, so the original lists might behave differently. The lists of the public tool were written for medical abstracts. The datasets compare two texts, whereas Experiment 1 compared three. The French sentences are machine translations of the English benchmark, and the ratings were given on the English version. The article ratings were taken from the copy distributed with the gensim library; the original publication could not be consulted.
 
+## **3.6 Second test with dictionary-based lists [corr.]**
+
+*Added 25 December 2026.* The word lists were replaced and the formula for C was left unchanged. No list was written by hand: the fields come from WordNet, its French part (WOLF) and Empath. The choice was made only on the training and development parts of the sentence benchmark, in English and French. Lists and reading rules were then fixed, and the two tests of §3.5 were run once.
+
+| Pearson correlation with human ratings | News articles, English | Sentences, French |
+|---|---|---|
+| Word overlap (baseline) | 0.54 (0.41 to 0.65) | 0.65 (0.62 to 0.68) |
+| C, each word as its own field (baseline) | 0.53 (0.40 to 0.64) | 0.68 (0.64 to 0.71) |
+| C, fine WordNet fields (main list, several thousand) | 0.54 (0.41 to 0.65) | 0.65 (0.61 to 0.68) |
+| C, 45 broad WordNet fields | 0.26 (0.14 to 0.37) | 0.53 (0.49 to 0.57) |
+| C, Empath (194 fields) | 0.40 (0.27 to 0.51) | not tested (English lists) |
+
+With the main list, C is neither better nor worse than word overlap: the difference lies between −0.04 and 0.05 on articles and between −0.02 and 0.02 on sentences. The failure in §3.5 therefore came largely from the lists. However, grouping words into fields gives no measured advantage over the words themselves: on sentences, the same formula with single words does slightly better than with fine fields (by 0.01 to 0.04). Broad fields, the closest to the idea of this paper, do worse than word overlap on both datasets. In the tuning data, among the WordNet hierarchy levels tried, agreement mostly rose as fields became finer, that is, closer to single words.
+
+One secondary result deserves a separate test. On articles, fields carry some information that word overlap does not: the partial correlation, controlling for word overlap, is 0.27 for Empath (0.13 to 0.39), 0.20 for the 45 broad fields (0.09 to 0.31) and 0.14 for the fine fields (0.01 to 0.26).
+
+Limits. Apart from those concerning the earlier lists, the limits of §3.5 apply. In addition, both datasets had already been used once in §3.5, although their ratings were not used to choose the new lists; the lists were tuned on sentences, not on articles; and several thousand fine fields are far from the 15 fields of the original study.
+
 # **4. EXPERIMENT 2: INTRA-DOCUMENT COHERENCE**
 
-Experiment 1 suggested, on four prompts, that the metric follows human perception of coherence between agents; the larger test of §3.5 does not confirm it [corr.]. Experiment 2 tests whether the same measurement framework — lexical field distribution, cos/sin decomposition, conservation-constrained coherence — transfers from inter-agent comparison to intra-document analysis. If the metric identifies structural gaps within a single document that independent review confirms as real, it functions as a diagnostic instrument for document correction.
+Experiment 1 suggested, on four prompts, that the metric follows human perception of coherence between agents; the larger tests of §3.5 and §3.6 do not show an advantage over word overlap [corr.]. Experiment 2 tests whether the same measurement framework — lexical field distribution, cos/sin decomposition, conservation-constrained coherence — transfers from inter-agent comparison to intra-document analysis. If the metric identifies structural gaps within a single document that independent review confirms as real, it functions as a diagnostic instrument for document correction.
 
 Intra-document coherence is defined as the consistency of lexical field distribution across adjacent sections within a single text — as opposed to the inter-agent coherence measured in Experiment 1. A document is coherent in this sense if its conceptual threads persist across section boundaries rather than appearing and disappearing without resolution.
 
@@ -188,7 +206,7 @@ The corrected document (v3) was submitted to an independent LLM agent (Gemini) w
 
 # **5. DISCUSSION**
 
-[INSERTION — summary] In summary, the preceding experiments suggest three results, the first two resting on four prompts only [corr.]: (1) lexical field distribution correlates with human perception of coherence better than word-level metrics, which the larger test of §3.5 contradicts [corr.]; (2) the cos/sin decomposition absorbs the observer gap that linear metrics require a human to fill; (3) threading produces higher correction returns than patching. The metric measures the skeleton of coherence — the distribution of conceptual threads — but it cannot measure the sincerity of the flesh. A well-structured confabulation would score high on C while being entirely false.
+[INSERTION — summary] In summary, the preceding experiments suggest three results, the first two resting on four prompts only [corr.]: (1) lexical field distribution correlates with human perception of coherence better than word-level metrics, which the larger tests of §3.5 and §3.6 do not support [corr.]; (2) the cos/sin decomposition absorbs the observer gap that linear metrics require a human to fill; (3) threading produces higher correction returns than patching. The metric measures the skeleton of coherence — the distribution of conceptual threads — but it cannot measure the sincerity of the flesh. A well-structured confabulation would score high on C while being entirely false.
 
 ## **5.1 What the metric measures**
 
@@ -218,7 +236,7 @@ The lexical field metric is not A. Relative Novelty (A = δ×σ, replacing the r
 
 The metric has several limitations that constrain its current scope.
 
-Sample size. The multi-agent experiment used 4 prompts, 3 agents, and 1 observer. The correlation of r = 0.90 has a very wide confidence interval at n = 4 (−0.45 to 1.00) and is not significant (p = 0.10) [corr.]. The larger test on existing ratings (§3.5) does not confirm it [corr.]. Replication with 40+ prompts and multiple observers is necessary before the metric can be considered validated.
+Sample size. The multi-agent experiment used 4 prompts, 3 agents, and 1 observer. The correlation of r = 0.90 has a very wide confidence interval at n = 4 (−0.45 to 1.00) and is not significant (p = 0.10) [corr.]. On existing ratings, agreement depends strongly on the word lists: from 0.02 to 0.54 on articles and from 0.19 to 0.65 on sentences (§3.5, §3.6) [corr.]. Replication with 40+ prompts and multiple observers is necessary before the metric can be considered validated.
 
 Keyword matching. The lexical field detection uses simple keyword matching with no lemmatization, stemming, or disambiguation. The word "balance" would count toward a financial field and a physical field simultaneously. More sophisticated NLP would improve precision but would sacrifice the metric's key property: operability without external tooling.
 
@@ -250,9 +268,9 @@ Threshold grounding. The sin > 0.5 threshold for flagging ruptures is arbitrary.
 
 This paper presents a lightweight metric for thematic coherence based on lexical field distributions and a cos/sin decomposition. The metric was developed through an empirical conversation process: an initial intuition about convergence in curved space led to iterative testing of alternative metrics (word-level, structural, thematic), elimination of those that failed to correlate with human perception, and refinement of the surviving metric through application to a real document.
 
-The key findings, the first two resting on four prompts only [corr.], are: (1) lexical field distribution correlates better with human perception of thematic coherence than word-level or structural metrics, a finding contradicted by the larger test of §3.5 [corr.]; (2) the cos/sin decomposition absorbs the observer gap that linear metrics require a human to fill; (3) threading (weaving concepts continuously) produces higher correction returns than patching (bridging individual transitions); (4) the metric identifies structural gaps that independent blind review confirms as real.
+The key findings, the first two resting on four prompts only [corr.], are: (1) lexical field distribution correlates better with human perception of thematic coherence than word-level or structural metrics, a finding not supported by the larger tests of §3.5 and §3.6 [corr.]; (2) the cos/sin decomposition absorbs the observer gap that linear metrics require a human to fill; (3) threading (weaving concepts continuously) produces higher correction returns than patching (bridging individual transitions); (4) the metric identifies structural gaps that independent blind review confirms as real.
 
-The metric is preliminary. Four data points do not constitute validation. The keyword matching is crude. The field definitions are manual. But the principle — that thematic coherence lives at the level of conceptual fields, not individual words or dense embeddings — is not supported by the test of §3.5; it would need better word lists and a new test [corr.]. The instrument is © 2026 Novan Baillif, all rights reserved; independent testing of the results is welcome. Whether the structural framework extends to multi-segment triangulation, and whether it transfers to substrates beyond academic text, remain open questions.
+The metric is preliminary. Four data points do not constitute validation. The keyword matching is crude. The field definitions are manual. But the principle — that thematic coherence lives at the level of conceptual fields, not individual words or dense embeddings — is not supported by the tests of §3.5 and §3.6: with better lists the metric equals word overlap but does not exceed it. Whether fields add information to word overlap on longer texts remains to be tested on new data [corr.]. The instrument is © 2026 Novan Baillif, all rights reserved; independent testing of the results is welcome. Whether the structural framework extends to multi-segment triangulation, and whether it transfers to substrates beyond academic text, remain open questions.
 
 
 *[v6 — TELOS] Blind review verdict: DIRECTIONAL. The blind agent (Gemini, no production context) identified three structural weaknesses: (1) manual field definitions limit generalisability; (2) cos²+sin²=1 is a construction property, not a physical law — thermodynamic analogies have been removed from this version; (3) no comparison with standard metrics (LDA coherence, BERT-score). The degradation criterion has been defined (§4.3). The comparison with standard metrics remains an open problem for the next version. A test on 200 PubMed abstracts (100 retracted publications of any type and year, 100 clinical trials from 2023) shows that C_tri differs between the two groups (p = 0.008), as does C_lex (p < 0.001). [corr.] The groups were not matched, so the difference may come from article type or period; it does not show that the metric detects unreliable research. Separately, δ (cosine displacement between hidden states) was lower for realized than for latent concept pairs (p = 0.012, N = 26). [corr.] This difference disappears once the length of the expressions is accounted for (p = 0.51), so δ is not established as a predictor of innovation potential. A measurement on the real correction cycle (v5→v6) showed A stable at −0.3% — the threading and corrections reorganised without enriching or depleting, consistent with structural editing rather than content production.*
@@ -267,15 +285,21 @@ Cer, D., Diab, M., Agirre, E., Lopez-Gazpio, I. & Specia, L. (2017). SemEval-201
 
 Clark, A. & Chalmers, D. (1998). The Extended Mind. Analysis, 58(1), 7–19.
 
+Fast, E., Chen, B. & Bernstein, M. S. (2016). Empath: Understanding Topic Signals in Large-Scale Text. Proceedings of CHI 2016.
+
 Halliday, M.A.K. & Hasan, R. (1976). Cohesion in English. Longman.
 
 Hutchins, E. (1995). Cognition in the Wild. MIT Press.
 
 Lee, M. D., Pincombe, B. & Welsh, M. (2005). An Empirical Evaluation of Models of Text Document Similarity. Proceedings of the Annual Meeting of the Cognitive Science Society, 27. Data: github.com/piskvorky/gensim, gensim/test/test_data.
 
+Miller, G. A. (1995). WordNet: A Lexical Database for English. Communications of the ACM, 38(11), 39–41.
+
 Otto, F. & Villani, C. (2000). Generalization of an inequality by Talagrand and links with the logarithmic Sobolev inequality. Journal of Functional Analysis, 173(2), 361–400.
 
 Prigogine, I. & Stengers, I. (1984). Order Out of Chaos. Bantam Books.
+
+Sagot, B. & Fišer, D. (2008). Building a free French wordnet from multilingual resources. Proceedings of LREC 2008. (WOLF)
 
 Novan Baillif — MIRA Research — Saint-Paul, La Réunion — April 2026
 
