@@ -194,7 +194,7 @@ La condition suffisante du théorème (geom_mean(δ) ≥ e⁻¹) a été testée
 
 **Statut mis à jour :** l'hypothèse (a) du §6 — conséquence du second principe via Landauer — n'est pas prouvée. Mais l'hypothèse (c) — tautologie déguisée — est réfutée : la borne n'est pas triviale, elle est conditionnelle à δ ≥ 1/e, et cette condition est falsifiable (un modèle répétitif la violerait).
 
-Le programme LOGOS n'a pas besoin du pont pour fonctionner. Les proxies détectent des patterns réels (falsification PubMed, p = 0.008). La métrique A mesure la novelty relative (r = 0.954 cross-substrat). Le cycle PANTHÉON corrige (dissipation mesurée sur vrais cycles). Tout cela est opérationnel sans thermodynamique. La question du pont est théorique — elle concerne ce que LOGOS *est*, pas ce que LOGOS *fait*.
+Le protocole LOGOS peut être appliqué sans le pont. [corr.] La version d'avril ajoutait que ses outils étaient validés ; les tests ne le montrent pas. Le test PubMed (p = 0.008) compare des groupes de types et de périodes différents : il ne montre pas une détection de fraude (*Quintilian Grid*, avis de correction). Les mesures de A concordent entre deux modèles (r = 0.954, N = 10), ce qui montre leur stabilité, pas leur justesse. Sur trois papiers, un cycle PANTHÉON change A de −0,05 en moyenne : aucune amélioration des textes n'est montrée. Enfin, le score de cohérence lexicale monte aussi avec des mots vides de sens (*Lexical Field Coherence Metric*, §4.5). La question du pont est théorique : elle concerne ce que LOGOS *est*. Ce que LOGOS *fait* reste à établir par des tests.
 
 ## Références
 

@@ -85,14 +85,14 @@ The core protocol. A 12-function analytical pipeline (LOGOS) and a 7-station cog
 
 Proxy 4 — a keyword-based coherence metric that operates without embeddings or GPU. Decomposes coherence into cos(θ) and divergence into sin(θ) across manually defined lexical fields. Used to diagnose document gaps during LOGOS cycles.
 
-*This paper is the cheap diagnostic. It finds what's broken without heavy tooling.*
+*This paper is the cheap diagnostic, and its tests are mostly negative. On public data, grouping words into fields brings no practical gain over the words themselves; the metric finds artificial breaks less well than word overlap (59 to 90% against 97%); and its score also rises when meaningless words are inserted (paper 02, §3.5 to §3.7 and §4.5).*
 
 ### 3. The Quintilian Grid: Triangulated Coherence Across Seven Dimensions
 **`papers/03-quintilian-grid/`** — arXiv: cs.CL
 
 Extends Proxy 4 to 7 dimensions (QUOI, COMMENT, POURQUOI, COMBIEN, QUAND, QUI, OÙ). Tested on 200 PubMed abstracts: C_tri differs between retracted publications and 2023 clinical trials (p = 0.008), but the groups were not matched by article type or year, so this does **not** show fraud detection (paper 03, correction notice). The communicative fertility score I = ½sin(2θ) is a geometric consequence, not a predictor.
 
-*This paper is the empirical validation. The PubMed test proves the metric measures real structure.*
+*This paper describes the full tool. It is not validated: the PubMed test does not establish what the metric measures.*
 
 ### 4. MIRA: Biological Framework for Distributed Cognition
 **`papers/04-mira-biological/`** — arXiv: q-bio.NC
@@ -123,7 +123,7 @@ The bound. Proves that geom_mean(δ) ≥ e⁻¹ is **sufficient** for S ≥ −l
 | `proxy4_tool.py` | C_tri (lexical coherence) | No | Paragraph |
 | `proxy4_watch.py` | Live drift detection | No | Conversation |
 
-They are **orthogonal** (r = −0.15): A measures content novelty, C_tri measures structural coherence. Together they detect what neither detects alone.
+On 10 texts, A and C_tri are not significantly correlated (r = −0.15, p = 0.67). This does not show that they are independent, and no test reported here shows that using them together detects more than either alone.
 
 ## Key Results
 
