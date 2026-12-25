@@ -26,7 +26,7 @@ This paper presents a cyclic corrective architecture for human-LLM distributed c
 
 Keywords: distributed cognition, human-LLM coupling, cyclic correction, entropy dissipation, triangulation, semantic weight, LLM execution drift
 
-*[v5] Proxy 4 (Lexical Field Coherence Metric, Baillif 2026b) is integrated as a formal verification tool for sealed verdicts, cycle reports, and cross-agent triangulation. License changed from All rights reserved © 2026 Novan Baillif to all rights reserved.*
+*[v5] Proxy 4 (Lexical Field Coherence Metric, Baillif 2026b) is integrated as a formal verification tool for sealed verdicts, cycle reports, and cross-agent triangulation. All rights reserved © 2026 Novan Baillif.*
 
 License: © 2026 Novan Baillif — All rights reserved
 
@@ -517,7 +517,7 @@ This paper has presented a cyclic corrective architecture for human-LLM distribu
 
 [v3] The architecture's transferability across substrates, its capacity for self-destruction (kénose), and its triangulation mechanism (TELOS) are not independent features—they are consequences of the same structural principle: a dissipative system that cannot self-correct is not dissipative, it is merely noisy. The honesty constraint (sincérer) applies not only to the content of analysis but to the execution of the protocol itself, as Cycle 6 demonstrated.
 
-The system is positioned as distributed cognition, not artificial consciousness. The coupling produces. The protocol cleans. The cycle survives. All components are All rights reserved © 2026 Novan Baillif—and are available for reproduction, contestation, and improvement.
+The system is positioned as distributed cognition, not artificial consciousness. The coupling produces. The protocol cleans. The cycle survives. All components are © 2026 Novan Baillif, all rights reserved. The results are open to independent testing and contestation.
 
 
 *[v6 — TELOS] Blind review verdict: DIRECTIONAL. The blind agent identified the thermodynamic framework as "decorative" over what is operationally a structured prompt engineering protocol. The three specific weaknesses — post-hoc signature identification, N = 10 insufficient for universal claims, and Clausius constraint as metaphor — are acknowledged in §2.2 (concession insertion), §6.2 (N limitation), and §6.2 (Landauer gap). The term "kénose" was flagged as mystical labelling for token suppression. In response, Kénose now includes SABBAT (irreversible erasure of KILLED propositions). [corr.] This does not close the Landauer bridge: the erasure is functional, and the correlation first reported as evidence (I with A, r = 0.94, N = 5) is an artifact of construction. The blind agent's objection to the thermodynamic framework therefore stands. Separately, the Clausius bound S ≥ −ln(C) is a conditional theorem (proof: x − ln(x) ≥ 1, sufficient condition: geom_mean(δ) ≥ e⁻¹, satisfied on the first 35 measurements). A subsequent falsification test (100 retracted vs 100 valid PubMed articles) confirmed that Proxy 4 (C_tri) discriminates fraudulent from valid research text (p = 0.008, N = 200, external corpus). A concept-pair test (N = 26) further showed that δ (cosine displacement) discriminates realized from latent innovations (p = 0.012): close concepts have been combined first, distant concepts remain unexplored. Finally, A was measured on the real PANTHÉON cycle that produced this v6 document: the cycle dissipated A on MIRA Cyclic (−15.2%, metaphors removed, claims reduced), stabilised Lexical Field (−0.3%), and enriched Metric Triangulated (+9.2%, empirical results added). The net effect (ΔA = −0.050) confirms that the cycle corrected more than it produced — the signature of a dissipative correction cycle, not a production cycle. A SABBAT test on 5 propositions KILLED during the cycle measured the text before and after removal: A increased +31.7% (from 1.861 to 2.452) and the removed propositions carried 324 bits of Shannon surprise. [corr.] The corresponding Landauer cost (9.30×10⁻¹⁹ J at T=300K) is a theoretical conversion, not a measured dissipation. The labels UNIQUE (2/5) and REDUNDANT (3/5) rest on I as computed in April, which is not a true mutual information, and should not be read as a measure of what was lost. Clausius holds before and after erasure.*
@@ -550,4 +550,4 @@ Novan Baillif — Saint-Paul, La Réunion — April 2026
 
 Contact: GitHub NovanBaillif/MIRA-reunion
 
-Baillif — CC0 Public Domain — April 2026
+© 2026 Novan Baillif — All rights reserved — April 2026

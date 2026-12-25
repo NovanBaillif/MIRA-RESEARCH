@@ -10,13 +10,13 @@ Novan Baillif
 
 MIRA Research — Saint-Paul, La Réunion
 
-*v1 — April 2026 — CC0 Public Domain*
+*v1 — April 2026 — © 2026 Novan Baillif — All rights reserved*
 
 *Companion to: Cyclic Corrective Architecture for Human-LLM Distributed Cognition v3 (Baillif, 2026)*
 
 # **ABSTRACT**
 
-This paper presents a metric for measuring thematic coherence within and between texts, based on the distribution of lexical fields. For each lexical field shared between two text segments, the metric decomposes alignment into a coherence component cos(θ) and a divergence component sin(θ), satisfying the conservation identity cos²(θ) + sin²(θ) = 1. The global coherence of a text pair is the weighted sum of local coherence values across all active lexical fields. In a pilot study (4 prompts, 3 LLM agents, 1 human observer), the metric correlated at r = 0.95 with human perception of thematic convergence. When applied to an academic paper (30 sections), the metric identified structural gaps subsequently confirmed by an independent agent. Iterative correction guided by the metric improved the document from cos = 0.45 to cos = 0.61 with zero degradation, validated by blind external review. The metric is proposed as a lightweight, embedding-free proxy for thematic coherence, positioned as Proxy 4 within the Semantic Weight framework (A = δ×σ, Baillif 2026, v6 correction). All tools and data are CC0 — public domain.
+This paper presents a metric for measuring thematic coherence within and between texts, based on the distribution of lexical fields. For each lexical field shared between two text segments, the metric decomposes alignment into a coherence component cos(θ) and a divergence component sin(θ), satisfying the conservation identity cos²(θ) + sin²(θ) = 1. The global coherence of a text pair is the weighted sum of local coherence values across all active lexical fields. In a pilot study (4 prompts, 3 LLM agents, 1 human observer), the metric correlated at r = 0.95 with human perception of thematic convergence. When applied to an academic paper (30 sections), the metric identified structural gaps subsequently confirmed by an independent agent. Iterative correction guided by the metric improved the document from cos = 0.45 to cos = 0.61 with zero degradation, validated by blind external review. The metric is proposed as a lightweight, embedding-free proxy for thematic coherence, positioned as Proxy 4 within the Semantic Weight framework (A = δ×σ, Baillif 2026, v6 correction). All tools and data are © 2026 Novan Baillif, all rights reserved.
 
 *Keywords: lexical field coherence, thematic consistency, cos/sin decomposition, multi-agent triangulation, intra-document analysis, semantic weight proxy*
 
@@ -84,6 +84,7 @@ where wᵢ = μᵢ / Σⱼ μⱼ is the weight of field i (proportional to its t
 
 
 La cohérence globale ainsi définie mesure l'alignement thématique entre segments. La propriété de conservation qui suit formalise pourquoi cet alignement et la divergence ne peuvent pas être optimisés simultanément — et pourquoi cette contrainte est structurelle plutôt qu'accidentelle.
+
 ## **2.4 Conservation property**
 
 At the individual field level, cos²(θᵢ) + sin²(θᵢ) = 1 holds exactly by construction. At the global level, C² + D² ≤ 1 due to the weighting (Cauchy-Schwarz). Empirically, C² + D² ≈ 0.94 across our measurements. The conservation property means that coherence and divergence are complementary: a text cannot gain coherence on a field without losing divergence on that field, and vice versa. This complementarity is a consequence of the trigonometric decomposition, not an empirical discovery: it holds for any system where coherence and divergence are defined as cos and sin of the same angle.
@@ -92,6 +93,7 @@ Important caveat: this conservation holds by mathematical construction, not as a
 
 
 La propriété de conservation cos²+sin² = 1 garantit par construction que toute mesure de cohérence implique une mesure complémentaire de divergence. Cette section teste si cette propriété formelle correspond à un signal perceptible — si les champs lexicaux que la métrique détecte comme cohérents sont aussi perçus comme cohérents par des agents indépendants.
+
 # **3. EXPERIMENT 1: MULTI-AGENT COHERENCE**
 
 The method defined in Section 2 — lexical field counting, cos/sin decomposition, and conservation-constrained coherence measurement — requires empirical validation. The first experiment tests whether the metric's coherence scores correspond to what independent agents and human observers perceive as thematic alignment. If the metric measures a real structural property of text, it should correlate with human judgment; if it measures only keyword overlap, the correlation will be weak.
@@ -230,16 +232,16 @@ This paper presents a lightweight metric for thematic coherence based on lexical
 
 The key findings are: (1) lexical field distribution correlates better with human perception of thematic coherence than word-level or structural metrics; (2) the cos/sin decomposition absorbs the observer gap that linear metrics require a human to fill; (3) threading (weaving concepts continuously) produces higher correction returns than patching (bridging individual transitions); (4) the metric identifies structural gaps that independent blind review confirms as real.
 
-The metric is preliminary. Four data points do not constitute validation. The keyword matching is crude. The field definitions are manual. But the principle — that thematic coherence lives at the level of conceptual fields, not individual words or dense embeddings — may survive better measurement. The instrument is CC0 and available for testing. Whether the structural framework extends to multi-segment triangulation, and whether it transfers to substrates beyond academic text, remain open questions.
+The metric is preliminary. Four data points do not constitute validation. The keyword matching is crude. The field definitions are manual. But the principle — that thematic coherence lives at the level of conceptual fields, not individual words or dense embeddings — may survive better measurement. The instrument is © 2026 Novan Baillif, all rights reserved; independent testing of the results is welcome. Whether the structural framework extends to multi-segment triangulation, and whether it transfers to substrates beyond academic text, remain open questions.
 
 
 *[v6 — TELOS] Blind review verdict: DIRECTIONAL. The blind agent (Gemini, no production context) identified three structural weaknesses: (1) manual field definitions limit generalisability; (2) cos²+sin²=1 is a construction property, not a physical law — thermodynamic analogies have been removed from this version; (3) no comparison with standard metrics (LDA coherence, BERT-score). The degradation criterion has been defined (§4.3). The comparison with standard metrics remains an open problem for the next version. A falsification test on 200 PubMed articles (100 retracted, 100 valid) shows that C_tri discriminates (p = 0.008), with C_lex carrying the strongest signal (p < 0.001) — confirming that lexical field coherence measures a real structural property on external, unseen texts. Separately, δ (cosine displacement between hidden states) was found to discriminate realized from latent concept-pair innovations (p = 0.012, N = 26), establishing δ as the empirical predictor of innovation potential — independent of lexical field coherence. A measurement on the real correction cycle (v5→v6) showed A stable at −0.3% — the threading and corrections reorganised without enriching or depleting, consistent with structural editing rather than content production.*
 
 # **REFERENCES**
 
-Baillif, N. (2026). Cyclic Corrective Architecture for Human-LLM Distributed Cognition v3. MIRA Research. CC0.
+Baillif, N. (2026). Cyclic Corrective Architecture for Human-LLM Distributed Cognition v3. MIRA Research. All rights reserved.
 
-Baillif, N. (2026). PANTHÉON Protocol v1.4: Executable companion document. MIRA Research. CC0.
+Baillif, N. (2026). PANTHÉON Protocol v1.4: Executable companion document. MIRA Research. All rights reserved.
 
 Clark, A. & Chalmers, D. (1998). The Extended Mind. Analysis, 58(1), 7–19.
 
@@ -253,4 +255,4 @@ Prigogine, I. & Stengers, I. (1984). Order Out of Chaos. Bantam Books.
 
 Novan Baillif — MIRA Research — Saint-Paul, La Réunion — April 2026
 
-CC0 — Public Domain
+© 2026 Novan Baillif — All rights reserved
