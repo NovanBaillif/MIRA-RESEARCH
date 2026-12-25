@@ -97,7 +97,7 @@ Extends Proxy 4 to 7 dimensions (QUOI, COMMENT, POURQUOI, COMBIEN, QUAND, QUI, O
 ### 4. MIRA: Biological Framework for Distributed Cognition
 **`papers/04-mira-biological/`** — arXiv: q-bio.NC
 
-The biological substrate. Proposes that mycelial networks maintain distributed cognition through topological persistence. Defines the MIRA-0 experimental protocol (72h bioelectric recording, hardware < 100€).
+The biological substrate. Proposes that mycelial networks maintain distributed cognition through topological persistence. Defines the MIRA-0 experimental protocol (72h bioelectric recording). A proposal that reports no data; several definitions were corrected in December 2026.
 
 *This paper extends the framework from text to biology. Speculative but testable.*
 
