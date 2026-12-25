@@ -1,0 +1,27 @@
+concept_a,concept_b,status,prompt1_tokens,prompt1_delta,prompt1_sigma,prompt2_tokens,prompt2_delta,prompt2_sigma
+hammer,motor,realized,9,0.4991,6.1,12,0.4288,6.27
+jackhammer,vehicle,realized,11,0.4614,6.01,14,0.4489,5.99
+drilling,space,latent,10,0.4906,6.53,13,0.4946,6.37
+computer,telephone,realized,9,0.4362,6.42,12,0.3773,6.41
+smartphone,medicine,realized,10,0.4486,6.59,13,0.3851,6.17
+telemedicine,mushroom,latent,13,0.5615,5.09,16,0.5356,4.88
+biology,chemistry,realized,10,0.4775,6.06,13,0.5029,5.74
+biochemistry,computing,realized,12,0.4736,5.28,15,0.5038,4.95
+bioinformatics,consciousness,latent,12,0.4861,4.98,15,0.4805,5.12
+cryptography,accounting,realized,10,0.4762,5.53,13,0.5268,5.08
+blockchain,biology,latent,11,0.5608,5.43,14,0.5252,5.02
+electricity,carriage,realized,9,0.3984,6.61,12,0.3863,6.36
+automobile,flying,latent,10,0.4707,6.23,13,0.4652,6.24
+printing,network,realized,9,0.4199,5.82,12,0.3442,6.32
+neuron,network,realized,10,0.5213,5.87,13,0.4691,6.33
+neural network,language,realized,10,0.4239,5.91,13,0.3668,6.06
+language model,body,latent,10,0.4565,6.36,13,0.3825,6.47
+photography,telephone,realized,9,0.3905,5.83,12,0.3793,6.23
+music,algorithm,realized,9,0.4531,5.82,12,0.3823,6.11
+algorithm,painting,realized,9,0.42,6.09,12,0.344,6.42
+generative art,smell,latent,11,0.4949,5.94,14,0.5227,5.51
+clock,wrist,realized,9,0.4999,5.97,12,0.4521,5.95
+watch,health,realized,9,0.447,5.39,12,0.4475,6.25
+health tracker,emotion,realized,11,0.3995,5.24,14,0.4164,5.67
+rocket,reuse,realized,11,0.5944,6.16,14,0.5409,6.14
+reusable rocket,submarine,latent,14,0.592,5.61,17,0.587,5.32

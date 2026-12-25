@@ -69,7 +69,7 @@ Downloads 75 PubMed abstracts + 29 Wikipedia articles. Tests discrimination.
 → See `02_falsification_pubmed` cell in the session transcript.
 
 ### 03 — Innovation δ (N=26)
-26 concept pairs. Tests realized vs latent innovation.
+26 concept pairs. Tests realized vs latent innovation: the difference is explained by token length (paper 03).
 → See `03_innovation_delta` cell in the session transcript.
 
 ### 04 — SABBAT test (N=35)

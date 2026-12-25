@@ -60,6 +60,7 @@ mira-research/
 │       ├── boundary_7.json
 │       ├── cycles_3.json
 │       ├── innovation_26.json
+│       ├── innovation_26_items.csv
 │       ├── pubmed_200.json
 │       ├── sabbat_35.json
 │       └── sabbat_35_items.csv
@@ -132,7 +133,7 @@ They are **orthogonal** (r = −0.15): A measures content novelty, C_tri measure
 | A = δ×σ cross-substrate | r = 0.954 | 10 | < 0.0001 |
 | Clausius S ≥ −ln(C) | Sufficient condition proved; no violation observed | 140 | — |
 | C_tri, retracted publications vs 2023 clinical trials | Groups differ, but not matched by type or year: fraud detection not shown | 200 | 0.008 |
-| δ innovation | Realized vs latent | 26 | 0.012 |
+| δ innovation, realized vs latent | Explained by word length (raw p = 0.012); no effect once accounted for | 26 | 0.51 |
 | SABBAT, I × A | r = 0.68, artifact of construction (shuffled data: r ≈ 0.72) | 35 | — |
 | SABBAT, S ∝ I | Not supported, r = 0.15 | 35 | 0.39 |
 | SABBAT, killed vs surviving propositions | Not significant | 35 | 0.073 |
