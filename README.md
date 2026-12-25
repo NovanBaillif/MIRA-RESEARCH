@@ -42,7 +42,7 @@ mira-research/
 │   │   ├── QDCB_Framework_v8.pdf
 │   │   └── QDCB_Framework_v8.md
 │   │
-│   └── 06-landauer-bridge/          # The theorem
+│   └── 06-semantic-clausius/        # The bound
 │       ├── Semantic_Clausius_Bound.pdf
 │       └── Semantic_Clausius_Bound.md
 │
@@ -51,19 +51,17 @@ mira-research/
 │   ├── proxy4_tool.py               # 7-dim coherence diagnostic
 │   └── proxy4_watch.py              # Live conversation monitor
 │
-├── notebooks/                       # Reproducible experiments
-│   ├── 01_validate_A_delta_sigma.ipynb
-│   ├── 02_falsification_pubmed.ipynb
-│   ├── 03_innovation_delta.ipynb
-│   ├── 04_sabbat_test.ipynb
-│   └── 05_pantheon_cycles.ipynb
+├── notebooks/
+│   └── README.md                    # Setup cell and list of experiments
 │
 ├── data/
-│   └── results/                     # Raw experimental outputs
-│       ├── omega_N29.json
-│       ├── pubmed_200.json
+│   └── results/                     # Summaries of experimental outputs
+│       ├── N133_summary.json
+│       ├── boundary_7.json
+│       ├── cycles_3.json
 │       ├── innovation_26.json
-│       └── sabbat_cycle.json
+│       ├── pubmed_200.json
+│       └── sabbat_35.json
 │
 ├── LICENSE                          # All Rights Reserved
 └── README.md                        # This file
@@ -109,11 +107,11 @@ The physics conjecture. Proposes that quantum decoherence is dimensional project
 *This paper is the most ambitious and the most vulnerable. Read it last.*
 
 ### 6. The Semantic Clausius Bound: From Entropy to Erasure
-**`papers/06-landauer-bridge/`** — Working paper
+**`papers/06-semantic-clausius/`** — Working paper
 
-The theorem. Proves that S ≥ −ln(C) holds if and only if geom_mean(δ) ≥ e⁻¹. Tests the Landauer bridge through SABBAT (irreversible erasure). Result: S ∝ I (r = 0.94, p = 0.019).
+The bound. Proves that geom_mean(δ) ≥ e⁻¹ is **sufficient** for S ≥ −ln(C) (tokens with σ ≥ 1 bit). It is not necessary: in the boundary test, a repetitive text violates the condition and the bound still holds (`data/results/boundary_7.json`). SABBAT: the correlation involving mutual information I was r = 0.94 on 5 propositions (p = 0.019) and drops to r = 0.679 on 35 (95% CI 0.428–0.929). I does not significantly separate killed from surviving propositions (p = 0.073). The physical bridge to Landauer is **not established**.
 
-*This paper closes the theoretical gap. The bound is a theorem, not an analogy.*
+*The bound is a mathematical inequality. It is not evidence of a thermodynamic law of meaning.*
 
 ## The Tools
 
@@ -131,15 +129,22 @@ They are **orthogonal** (r = −0.15): A measures content novelty, C_tri measure
 |------|--------|---|---|
 | ω = δ/σ refuted | Classifies AI above research | 10 | — |
 | A = δ×σ cross-substrate | r = 0.954 | 10 | < 0.0001 |
-| Clausius S ≥ −ln(C) | Theorem proved | 35 | — |
+| Clausius S ≥ −ln(C) | Sufficient condition proved; no violation observed | 140 | — |
 | C_tri fraud detection | Retracted vs valid | 200 | 0.008 |
 | δ innovation | Realized vs latent | 26 | 0.012 |
-| SABBAT S ∝ I | Dissipation ∝ information | 5 | 0.019 |
+| SABBAT, correlation with I (first run) | r = 0.94 | 5 | 0.019 |
+| SABBAT, correlation with I (extended run) | r = 0.679 | 35 | < 0.0001 |
+| SABBAT, killed vs surviving propositions | Not significant | 35 | 0.073 |
+| PANTHÉON cycle, net change in A | −0.05 over 3 papers: no improvement shown | 3 | — |
 | SABBAT A change | +31.7% after erasure | 1 cycle | — |
 
 ## Reproducibility
 
-All experiments run in Google Colab (free tier, T4 GPU). Notebooks in `notebooks/` reproduce every result from scratch.
+All experiments run in Google Colab (free tier, T4 GPU). `notebooks/README.md` gives the setup cell; the experiment notebooks themselves are not published yet, so the results cannot be fully reproduced from this repository alone.
+
+## Status and follow-up
+
+Last research commit: April 2026. The metric ω, then A = δ×σ, led to `A_cov`, calibrated in [omega-cov](https://github.com/NovanBaillif/omega-cov): it separates human-written Wikipedia prose from Mistral-7B generations (AUC 0.918, n = 491 pairs) and does **not** separate true from false answers (AUC 0.515, n = 383). Start there for the measurement work.
 
 ## Citation
 

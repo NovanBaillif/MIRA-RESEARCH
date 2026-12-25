@@ -139,7 +139,7 @@ Statut du pont : l'hypothèse (b) — régularité statistique — est la plus c
 
 ## 8. Théorème (Borne de Clausius Sémantique)
 
-**Énoncé.** Pour toute séquence de tokens avec σᵢ ≥ 1 bit (filtrage des tokens déterministes), la borne S ≥ −ln(C) tient si et seulement si la moyenne géométrique des déplacements cosinus satisfait (Πδᵢ)^(1/N) ≥ e⁻¹ ≈ 0.368.
+**Énoncé.** Pour toute séquence de tokens avec σᵢ ≥ 1 bit (filtrage des tokens déterministes), la borne S ≥ −ln(C) tient dès que (condition suffisante, non nécessaire : voir §8.1) la moyenne géométrique des déplacements cosinus satisfait (Πδᵢ)^(1/N) ≥ e⁻¹ ≈ 0.368.
 
 **Preuve.**
 
