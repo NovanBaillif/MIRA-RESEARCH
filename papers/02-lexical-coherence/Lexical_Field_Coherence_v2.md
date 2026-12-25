@@ -10,13 +10,15 @@ Novan Baillif
 
 MIRA Research — Saint-Paul, La Réunion
 
-*v1 — April 2026 — © 2026 Novan Baillif — All rights reserved*
+*v1 — April 2026, corrected 25 December 2026 (abstract, §3.2, §3.3, §4, §5, §6, §8) — © 2026 Novan Baillif — All rights reserved*
+
+**Correction notice (25 December 2026).** The abstract gave r = 0.95 for the correlation with human perception; the body of the paper and its companion papers give r = 0.90, which is retained. With 4 prompts this value is not statistically significant (p = 0.10, 95% CI from −0.45 to 1.00). The ratings and scores behind it were not found in the project files, so it could not be recomputed. Corrected passages are marked [corr.].
 
 *Companion to: Cyclic Corrective Architecture for Human-LLM Distributed Cognition v3 (Baillif, 2026)*
 
 # **ABSTRACT**
 
-This paper presents a metric for measuring thematic coherence within and between texts, based on the distribution of lexical fields. For each lexical field shared between two text segments, the metric decomposes alignment into a coherence component cos(θ) and a divergence component sin(θ), satisfying the conservation identity cos²(θ) + sin²(θ) = 1. The global coherence of a text pair is the weighted sum of local coherence values across all active lexical fields. In a pilot study (4 prompts, 3 LLM agents, 1 human observer), the metric correlated at r = 0.95 with human perception of thematic convergence. When applied to an academic paper (30 sections), the metric identified structural gaps subsequently confirmed by an independent agent. Iterative correction guided by the metric improved the document from cos = 0.45 to cos = 0.61 with zero degradation, validated by blind external review. The metric is proposed as a lightweight, embedding-free proxy for thematic coherence, positioned as Proxy 4 within the Semantic Weight framework (A = δ×σ, Baillif 2026, v6 correction). All tools and data are © 2026 Novan Baillif, all rights reserved.
+This paper presents a metric for measuring thematic coherence within and between texts, based on the distribution of lexical fields. For each lexical field shared between two text segments, the metric decomposes alignment into a coherence component cos(θ) and a divergence component sin(θ), satisfying the conservation identity cos²(θ) + sin²(θ) = 1. The global coherence of a text pair is the weighted sum of local coherence values across all active lexical fields. In a pilot study (4 prompts, 3 LLM agents, 1 human observer), the metric correlated at r = 0.90 with human perception of thematic convergence (n = 4, p = 0.10, not significant) [corr.]. When applied to an academic paper (30 sections), the metric identified structural gaps subsequently confirmed by an independent agent. Iterative correction guided by the metric improved the document from cos = 0.45 to cos = 0.61 with zero degradation, validated by blind external review. The metric is proposed as a lightweight, embedding-free proxy for thematic coherence, positioned as Proxy 4 within the Semantic Weight framework (A = δ×σ, Baillif 2026, v6 correction). All tools and data are © 2026 Novan Baillif, all rights reserved.
 
 *Keywords: lexical field coherence, thematic consistency, cos/sin decomposition, multi-agent triangulation, intra-document analysis, semantic weight proxy*
 
@@ -108,15 +110,15 @@ Three LLM agents (Grok/xAI, Gemini/Google, Le Chat/Mistral) received the same pr
 
 ## **3.2 Results**
 
-[INSERTION — causal + conclusion_arg] This correlation exists because the metric's keyword-based approach captures the same thematic threads that a human reader tracks intuitively — not individual words, but conceptual domains that persist or disappear across segments. We conclude that lexical field coherence captures a genuine signal, since the metric's predictions aligned with independent human judgement on all four pairs, but the magnitude of that signal remains to be established with adequate statistical power.
+[INSERTION — causal + conclusion_arg] This correlation exists because the metric's keyword-based approach captures the same thematic threads that a human reader tracks intuitively — not individual words, but conceptual domains that persist or disappear across segments. [corr.] The metric ranked the four prompts in the same order as the human observer. This is suggestive, but four prompts and one observer do not establish that lexical field coherence captures a genuine signal.
 
-Correlation between C (cos) and C_M (human): r = 0.90. Rank order: identical (Factual > Secret > Error > Metaphor). The metric and the human observer agree on which prompt produces the most convergence and which produces the least.
+Correlation between C (cos) and C_M (human): r = 0.90 (n = 4, p = 0.10, 95% CI from −0.45 to 1.00) [corr.]. Rank order: identical (Factual > Secret > Error > Metaphor). The metric and the human observer agree on which prompt produces the most convergence and which produces the least.
 
 ## **3.3 Comparison with alternative metrics**
 
-The coherence score C = 0.90 must be compared with simpler measurement approaches to establish whether the lexical field decomposition adds value over word-level or structural metrics.
+The correlation r = 0.90 [corr.] must be compared with simpler measurement approaches to establish whether the lexical field decomposition adds value over word-level or structural metrics.
 
-Word-level similarity (r = 0.62) captures some of the human perception but fails on the Error prompt: the three agents use very different words to express the same theme. Structural analysis (r = -0.06) captures form but not content. Lexical field coherence (r = 0.90) captures the thematic convergence that the human perceives, because it operates at the conceptual level rather than the word or structure level.
+Word-level similarity (r = 0.62) captures some of the human perception but fails on the Error prompt: the three agents use very different words to express the same theme. Structural analysis (r = -0.06) captures form but not content. Lexical field coherence (r = 0.90) captures the thematic convergence that the human perceives, because it operates at the conceptual level rather than the word or structure level. [corr.] With n = 4, the differences between these three correlations are not statistically established.
 
 ## **3.4 The observer gap (λ)**
 
@@ -126,7 +128,7 @@ Caveat: with 4 data points, this finding is suggestive, not conclusive. The gap 
 
 # **4. EXPERIMENT 2: INTRA-DOCUMENT COHERENCE**
 
-Experiment 1 established that the metric correlates with human perception of coherence between agents. Experiment 2 tests whether the same measurement framework — lexical field distribution, cos/sin decomposition, conservation-constrained coherence — transfers from inter-agent comparison to intra-document analysis. If the metric identifies structural gaps within a single document that independent review confirms as real, it functions as a diagnostic instrument for document correction.
+Experiment 1 suggested, on four prompts, that the metric follows human perception of coherence between agents [corr.]. Experiment 2 tests whether the same measurement framework — lexical field distribution, cos/sin decomposition, conservation-constrained coherence — transfers from inter-agent comparison to intra-document analysis. If the metric identifies structural gaps within a single document that independent review confirms as real, it functions as a diagnostic instrument for document correction.
 
 Intra-document coherence is defined as the consistency of lexical field distribution across adjacent sections within a single text — as opposed to the inter-agent coherence measured in Experiment 1. A document is coherent in this sense if its conceptual threads persist across section boundaries rather than appearing and disappearing without resolution.
 
@@ -168,7 +170,7 @@ The corrected document (v3) was submitted to an independent LLM agent (Gemini) w
 
 # **5. DISCUSSION**
 
-[INSERTION — summary] In summary, the preceding experiments establish three results: (1) lexical field distribution correlates with human perception of coherence better than word-level metrics; (2) the cos/sin decomposition absorbs the observer gap that linear metrics require a human to fill; (3) threading produces higher correction returns than patching. The metric measures the skeleton of coherence — the distribution of conceptual threads — but it cannot measure the sincerity of the flesh. A well-structured confabulation would score high on C while being entirely false.
+[INSERTION — summary] In summary, the preceding experiments suggest three results, the first two resting on four prompts only [corr.]: (1) lexical field distribution correlates with human perception of coherence better than word-level metrics; (2) the cos/sin decomposition absorbs the observer gap that linear metrics require a human to fill; (3) threading produces higher correction returns than patching. The metric measures the skeleton of coherence — the distribution of conceptual threads — but it cannot measure the sincerity of the flesh. A well-structured confabulation would score high on C while being entirely false.
 
 ## **5.1 What the metric measures**
 
@@ -198,7 +200,7 @@ The lexical field metric is not A. Relative Novelty (A = δ×σ, replacing the r
 
 The metric has several limitations that constrain its current scope.
 
-Sample size. The multi-agent experiment used 4 prompts, 3 agents, and 1 observer. The correlation of r = 0.90 has very wide confidence intervals at n = 4. No statistical significance can be claimed. Replication with 40+ prompts and multiple observers is necessary before the metric can be considered validated.
+Sample size. The multi-agent experiment used 4 prompts, 3 agents, and 1 observer. The correlation of r = 0.90 has a very wide confidence interval at n = 4 (−0.45 to 1.00) and is not significant (p = 0.10) [corr.]. Replication with 40+ prompts and multiple observers is necessary before the metric can be considered validated.
 
 Keyword matching. The lexical field detection uses simple keyword matching with no lemmatization, stemming, or disambiguation. The word "balance" would count toward a financial field and a physical field simultaneously. More sophisticated NLP would improve precision but would sacrifice the metric's key property: operability without external tooling.
 
@@ -230,7 +232,7 @@ Threshold grounding. The sin > 0.5 threshold for flagging ruptures is arbitrary.
 
 This paper presents a lightweight metric for thematic coherence based on lexical field distributions and a cos/sin decomposition. The metric was developed through an empirical conversation process: an initial intuition about convergence in curved space led to iterative testing of alternative metrics (word-level, structural, thematic), elimination of those that failed to correlate with human perception, and refinement of the surviving metric through application to a real document.
 
-The key findings are: (1) lexical field distribution correlates better with human perception of thematic coherence than word-level or structural metrics; (2) the cos/sin decomposition absorbs the observer gap that linear metrics require a human to fill; (3) threading (weaving concepts continuously) produces higher correction returns than patching (bridging individual transitions); (4) the metric identifies structural gaps that independent blind review confirms as real.
+The key findings, the first two resting on four prompts only [corr.], are: (1) lexical field distribution correlates better with human perception of thematic coherence than word-level or structural metrics; (2) the cos/sin decomposition absorbs the observer gap that linear metrics require a human to fill; (3) threading (weaving concepts continuously) produces higher correction returns than patching (bridging individual transitions); (4) the metric identifies structural gaps that independent blind review confirms as real.
 
 The metric is preliminary. Four data points do not constitute validation. The keyword matching is crude. The field definitions are manual. But the principle — that thematic coherence lives at the level of conceptual fields, not individual words or dense embeddings — may survive better measurement. The instrument is © 2026 Novan Baillif, all rights reserved; independent testing of the results is welcome. Whether the structural framework extends to multi-segment triangulation, and whether it transfers to substrates beyond academic text, remain open questions.
 
